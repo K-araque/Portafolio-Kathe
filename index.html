@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Portafolio profesional de Katherine Araque Gómez."
+  >
+
+  <title>Portafolio profesional | Katherine Araque Gómez</title>
+
+  <style>
+    :root {
+      --gris-oscuro: #202124;
+      --gris-medio: #55585d;
+      --gris-claro: #eceeef;
+      --gris-fondo: #d9dbde;
+      --gris-linea: #c9ccd0;
+      --blanco: #ffffff;
+      --texto: #252525;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--gris-fondo);
+      color: var(--texto);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* =========================
+       BARRA DE ACCIONES
+    ========================== */
+
+    .acciones {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+
+      padding: 12px;
+      background: #1d1e20;
+    }
+
+    .acciones button,
+    .acciones a {
+      padding: 10px 16px;
+
+      color: #222222;
+      background: #ffffff;
+      border: 1px solid #ffffff;
+
+      font-weight: 700;
+      cursor: pointer;
+
+      transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .acciones button:hover,
+    .acciones a:hover {
+      color: #ffffff;
+      background: #4a4a4a;
+      transform: translateY(-2px);
+    }
+
+    /* =========================
+       DOCUMENTO
+    ========================== */
+
+    .hoja-vida {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+
+      width: min(1100px, calc(100% - 28px));
+      margin: 28px auto;
+
+      background: #ffffff;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    /* =========================
+       COLUMNA IZQUIERDA
+    ========================== */
+
+    .columna-lateral {
+      padding: 34px 28px;
+
+      color: #eeeeee;
+      background: var(--gris-oscuro);
+    }
+
+    .contenedor-foto {
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    .foto {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+
+      object-fit: cover;
+      object-position: center 25%;
+
+      background: #777777;
+      border: 5px solid #74777b;
+
+      filter: grayscale(15%);
+    }
+
+    .error-foto {
+      display: none;
+
+      padding: 35px 15px;
+
+      color: #ffffff;
+      background: #555555;
+      border: 2px solid #888888;
+
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .columna-lateral h2 {
+      margin: 30px 0 14px;
+      padding-bottom: 8px;
+
+      color: #ffffff;
+      border-bottom: 1px solid #777777;
+
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .columna-lateral p,
+    .columna-lateral li {
+      color: #dddddd;
+      font-size: 14px;
+    }
+
+    .columna-lateral a {
+      color: #ffffff;
+    }
+
+    .columna-lateral a:hover {
+      text-decoration: underline;
+    }
+
+    .columna-lateral ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .columna-lateral li {
+      margin-bottom: 8px;
+    }
+
+    /* =========================
+       CONTENIDO PRINCIPAL
+    ========================== */
+
+    .contenido-principal {
+      padding: 48px 52px;
+    }
+
+    .encabezado {
+      padding-bottom: 25px;
+      border-bottom: 3px solid #222222;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+
+      color: #1e1e1e;
+
+      font-size: 54px;
+      font-weight: 300;
+      line-height: 0.98;
+      letter-spacing: -2px;
+    }
+
+    h1 strong {
+      display: block;
+      font-weight: 800;
+    }
+
+    .perfil-principal {
+      display: grid;
+      gap: 14px;
+
+      margin: 0;
+
+      color: #4d4d4d;
+      font-size: 15px;
+      text-align: justify;
+    }
+
+    .perfil-principal p {
+      margin: 0;
+    }
+
+    /* =========================
+       SECCIONES
+    ========================== */
+
+    .seccion {
+      margin-top: 32px;
+    }
+
+    .titulo-seccion {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      margin: 0 0 18px;
+
+      color: #202020;
+
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .titulo-seccion::after {
+      content: "";
+
+      flex: 1;
+      height: 1px;
+
+      background: var(--gris-linea);
+    }
+
+    .texto {
+      margin: 0;
+
+      color: #4d4d4d;
+      text-align: justify;
+    }
+
+    /* =========================
+       COMPETENCIAS
+    ========================== */
+
+    .competencias {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .competencia {
+      padding: 11px 12px;
+
+      background: #f0f1f2;
+      border-left: 4px solid #444444;
+
+      font-size: 14px;
+    }
+
+    /* =========================
+       EXPERIENCIA
+    ========================== */
+
+    .experiencia {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr);
+      gap: 24px;
+
+      padding: 19px 0;
+      border-bottom: 1px solid #dddddd;
+    }
+
+    .experiencia:last-child {
+      border-bottom: 0;
+    }
+
+    .periodo {
+      color: #666666;
+
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .empresa {
+      display: inline-block;
+
+      margin-bottom: 6px;
+      padding: 3px 8px;
+
+      color: #ffffff;
+      background: #404246;
+
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .experiencia h3 {
+      margin: 0 0 7px;
+
+      color: #222222;
+      font-size: 18px;
+    }
+
+    .experiencia p {
+      margin: 0;
+
+      color: #555555;
+      font-size: 14px;
+    }
+
+    .trayectoria {
+      display: grid;
+      gap: 12px;
+
+      margin-top: 13px;
+    }
+
+    .cargo-anterior {
+      padding: 11px 13px;
+
+      background: #f2f2f2;
+      border-left: 3px solid #555555;
+    }
+
+    .cargo-anterior strong {
+      display: block;
+
+      margin-bottom: 3px;
+
+      color: #272727;
+      font-size: 14px;
+    }
+
+    .cargo-anterior span {
+      color: #666666;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* =========================
+       TARJETAS
+    ========================== */
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tarjeta {
+      padding: 14px;
+
+      background: #f2f2f2;
+      border: 1px solid #d5d5d5;
+    }
+
+    .tarjeta h3 {
+      margin: 0 0 7px;
+
+      color: #242424;
+      font-size: 15px;
+    }
+
+    .tarjeta p {
+      margin: 0;
+
+      color: #555555;
+      font-size: 13px;
+    }
+
+    /* =========================
+       CERTIFICADOS
+    ========================== */
+
+    .certificados {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .certificado {
+      padding: 12px;
+
+      background: #ffffff;
+      border: 1px solid #d7d7d7;
+
+      font-size: 13px;
+    }
+
+    .certificado strong {
+      display: block;
+
+      margin-bottom: 3px;
+
+      color: #242424;
+    }
+
+    /* =========================
+       TABLET
+    ========================== */
+
+    @media (max-width: 800px) {
+      .hoja-vida {
+        grid-template-columns: 1fr;
+      }
+
+      .columna-lateral {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 0 25px;
+      }
+
+      .contenedor-foto {
+        grid-row: span 2;
+      }
+
+      .contenido-principal {
+        padding: 35px 28px;
+      }
+    }
+
+    /* =========================
+       CELULAR
+    ========================== */
+
+    @media (max-width: 560px) {
+      .acciones {
+        position: static;
+      }
+
+      .hoja-vida {
+        display: block;
+
+        width: 100%;
+        margin: 0;
+
+        box-shadow: none;
+      }
+
+      .columna-lateral {
+        display: block;
+      }
+
+      .contenido-principal {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      .competencias,
+      .tarjetas,
+      .certificados {
+        grid-template-columns: 1fr;
+      }
+
+      .experiencia {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    /* =========================
+       IMPRESIÓN Y PDF
+    ========================== */
+
+    @page {
+      size: A4;
+      margin: 8mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+
+        font-size: 9pt;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .acciones {
+        display: none;
+      }
+
+      .hoja-vida {
+        grid-template-columns: 30% 70%;
+
+        width: 100%;
+        margin: 0;
+
+        box-shadow: none;
+      }
+
+      .columna-lateral {
+        display: block;
+        padding: 8mm 6mm;
+
+        background: #202124 !important;
+      }
+
+      .contenido-principal {
+        padding: 9mm;
+      }
+
+      .foto {
+        max-height: 58mm;
+      }
+
+      h1 {
+        font-size: 28pt;
+      }
+
+      .perfil-principal {
+        gap: 2mm;
+
+        font-size: 8.5pt;
+      }
+
+      .seccion {
+        margin-top: 5mm;
+      }
+
+      .experiencia,
+      .tarjeta,
+      .certificado,
+      .cargo-anterior {
+        break-inside: avoid;
+      }
+
+      .experiencia {
+        grid-template-columns: 31mm minmax(0, 1fr);
+        gap: 4mm;
+        padding: 3mm 0;
+      }
+
+      .trayectoria {
+        gap: 2mm;
+        margin-top: 3mm;
+      }
+
+      .cargo-anterior {
+        padding: 2mm;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="acciones">
+    <a href="tel:+573504491224">
+      Contactar
+    </a>
+
+    <button type="button" onclick="exportarPDF()">
+      Exportar en PDF
+    </button>
+  </nav>
+
+  <main class="hoja-vida">
+
+    <!-- COLUMNA IZQUIERDA -->
+
+    <aside class="columna-lateral">
+
+      <div class="contenedor-foto">
+
+        <img
+          id="fotoProfesional"
+          class="foto"
+          src="Foto corpo.png"
+          alt="Fotografía profesional de Katherine Araque Gómez"
+          onerror="mostrarErrorFoto()"
+        >
+
+        <div id="mensajeErrorFoto" class="error-foto">
+          <strong>No se encontró la fotografía.</strong>
+
+          <br><br>
+
+          Guarda el archivo con el nombre exacto:
+
+          <br>
+
+          <strong>Foto corpo.png</strong>
+
+          <br><br>
+
+          La imagen debe estar en la misma carpeta que
+          <strong>index.html</strong>.
+        </div>
+
+      </div>
+
+      <section>
+        <h2>Contacto</h2>
+
+        <p>
+          <strong>Teléfono</strong>
+          <br>
+
+          <a href="tel:+573504491224">
+            +57 350 449 1224
+          </a>
+        </p>
+
+        <p>
+          <strong>Instagram</strong>
+          <br>
+
+          <a
+            href="https://www.instagram.com/kathe_ag"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @kathe_ag
+          </a>
+        </p>
+
+        <p>
+          <strong>Facebook</strong>
+          <br>
+          @Katherine_Araque
+        </p>
+
+        <p>
+          <strong>Ubicación</strong>
+          <br>
+          Medellín, Colombia
+        </p>
+      </section>
+
+      <section>
+        <h2>Herramientas</h2>
+
+        <ul>
+          <li>Microsoft Excel</li>
+          <li>Power Query</li>
+          <li>Microsoft Power BI</li>
+          <li>Power Automate</li>
+          <li>Sistemas CRM</li>
+          <li>Plataformas BPO</li>
+          <li>Gestión documental</li>
+          <li>Herramientas colaborativas</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Habilidades</h2>
+
+        <ul>
+          <li>Liderazgo de equipos</li>
+          <li>Comunicación efectiva</li>
+          <li>Negociación</li>
+          <li>Análisis de datos</li>
+          <li>Orientación al cliente</li>
+          <li>Gestión de proyectos</li>
+          <li>Mejora continua</li>
+          <li>Resolución de conflictos</li>
+        </ul>
+      </section>
+
+    </aside>
+
+    <!-- COLUMNA PRINCIPAL -->
+
+    <article class="contenido-principal">
+
+      <header class="encabezado">
+
+        <h1>
+          Katherine
+          <strong>Araque Gómez</strong>
+        </h1>
+
+        <div class="perfil-principal">
+
+          <p>
+            Profesional con capacidad para gerenciar los procesos de
+            gestión del conocimiento, gestión tecnológica y gestión de
+            la innovación, alineándolos con la estrategia organizacional
+            para contribuir al cumplimiento de los objetivos y facilitar
+            la toma de decisiones en contextos complejos, dinámicos e
+            inciertos.
+          </p>
+
+          <p>
+            Cuenta con competencias para aplicar herramientas
+            tecnológicas, promover la interacción entre grupos
+            heterogéneos y fomentar el trabajo en equipo de manera
+            colaborativa y cooperativa. Asimismo, impulsa el desarrollo
+            de habilidades para el trabajo autónomo y la generación de
+            valor en las organizaciones.
+          </p>
+
+        </div>
+
+      </header>
+
+      <!-- ACERCA DE MÍ -->
+
+      <section class="seccion">
+
+        <h2 class="titulo-seccion">
+          Acerca de mí
+        </h2>
+
+        <p class="texto">
+          Integro conocimientos administrativos, tecnológicos y
+          operativos para comprender las necesidades del negocio y
+          convertirlas en acciones medibles. Cuento con habilidades
+          para la planeación, el control de recursos, la elaboración
+          de informes, el seguimiento de indicadores, la gestión
+          documental, la coordinación de proveedores y el
+          acompañamiento de iniciativas de transformación digital.
+          Mi orientación al servicio me permite construir relaciones
+          profesionales basadas en la comunicación clara, el
+          cumplimiento y la mejora continua.
+        </p>
+
+      </section>
+
+      <!-- COMPETENCIAS -->
+
+      <section class="seccion">
+
+        <h2 class="titulo-seccion">
+          Competencias profesionales
+        </h2>
+
+        <div class="competencias">
+
+          <div class="competencia">
+            Gestión del conocimiento
+          </div>
+
+          <div class="competencia">
+            Gestión tecnológica
+          </div>
+
+          <div class="competencia">
+            Gestión de la innovación
+          </div>
+
+          <div class="competencia">
+            Planeación estratégica y operativa
+          </div>
+
+          <div class="competencia">
+            Gestión de proyectos tecnológicos
+          </div>
+
+          <div class="competencia">
+            Seguimiento de indicadores KPI y SLA
+          </div>
+
+          <div class="competencia">
+            Análisis y visualización de datos
+          </div>
+
+          <div class="competencia">
+            Gestión de presupuestos y costos
+          </div>
+
+          <div class="competencia">
+            Administración de proveedores
+          </div>
+
+          <div class="competencia">
+            Automatización de procesos
+          </div>
+
+          <div class="competencia">
+            Gestión del cambio organizacional
+          </div>
+
+          <div class="competencia">
+            Orientación al cliente
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- CAPACIDADES BPO -->
+
+      <section class="seccion">
+
+        <h2 class="titulo-seccion">
+          Capacidades en operaciones BPO
+        </h2>
+
+        <div class="tarjetas">
+
+          <article class="tarjeta">
+            <h3>Gestión de cuentas</h3>
+
+            <p>
+              Relacionamiento con clientes, identificación de
+              necesidades, comités de seguimiento, gestión de
+              compromisos y fidelización.
+            </p>
+          </article>
+
+          <article class="tarjeta">
+            <h3>Control operativo</h3>
+
+            <p>
+              Seguimiento de productividad, calidad, ocupación,
+              adherencia, ausentismo, TMO, NPS y nivel de servicio.
+            </p>
+          </article>
+
+          <article class="tarjeta">
+            <h3>Liderazgo de equipos</h3>
+
+            <p>
+              Coordinación de equipos, retroalimentación, gestión de
+              novedades y elaboración de planes de mejoramiento.
+            </p>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- EXPERIENCIA REAL -->
+
+      <section class="seccion">
+
+        <h2 class="titulo-seccion">
+          Experiencia profesional
+        </h2>
+
+        <article class="experiencia">
+
+          <div class="periodo">
+            Agosto de 2025
+            <br>
+            Actualidad
+          </div>
+
+          <div>
+            <span class="empresa">
+              Emtelco
+            </span>
+
+            <h3>
+              Ejecutiva de cuenta
+            </h3>
+
+            <p>
+              Gestión y seguimiento de la cuenta asignada, articulación
+              con los equipos operativos, acompañamiento al cliente y
+              seguimiento de compromisos, indicadores y oportunidades
+              de mejora relacionadas con la prestación del servicio.
+            </p>
+          </div>
+
+        </article>
+
+        <article class="experiencia">
+
+          <div class="periodo">
+            Febrero de 2012
+            <br>
+            Agosto de 2025
+          </div>
+
+          <div>
+            <span class="empresa">
+              Konecta
+            </span>
+
+            <h3>
+              Trayectoria en operaciones y servicio al cliente
+            </h3>
+
+            <div class="trayectoria">
+
+              <div class="cargo-anterior">
+                <strong>
+                  Coordinadora de operaciones
+                </strong>
+
+                <span>
+                  2022 – 2025
+                </span>
+              </div>
+
+              <div class="cargo-anterior">
+                <strong>
+                  Líder de equipo
+                </strong>
+
+                <span>
+                  2014 – 2022
+                </span>
+              </div>
+
+              <div class="cargo-anterior">
+                <strong>
+                  Formadora
+                </strong>
+
+                <span>
+                  2013 – 2014
+                </span>
+              </div>
+
+              <div class="cargo-anterior">
+                <strong>
+                  Asesora de servicio al cliente
+                </strong>
+
+                <span>
+                  2012 – 2013
+                </span>
+              </div>
+
+            </div>
+          </div>
+
+        </article>
+
+      </section>
+
+      <!-- PROYECTOS -->
+
+      <section class="seccion">
+
+        <h2 class="titulo-seccion">
+          Proyectos
+        </h2>
+
+        <div class="tarjetas">
+
+          <article class="tarjeta">
+            <h3>
+              Pasado · Tablero de indicadores BPO
+            </h3>
+
+            <p>
+              Dashboard de productividad, calidad, nivel de servicio
+              y satisfacción mediante Excel o Power BI.
+            </p>
+          </article>
+
+          <article class="tarjeta">
+            <h3>
+              Presente · Experiencia del cliente
+            </h3>
+
+            <p>
+              Análisis de causas de contacto y reprocesos para
+              mejorar la resolución, la eficiencia operativa y la
+              satisfacción del cliente.
+            </p>
+          </article>
+
+          <article class="tarjeta">
+            <h3>
+              Futuro · Automatización de informes
+            </h3>
+
+            <p>
+              Flujos con Power Query, Power BI y Power Automate para
+              agilizar la consolidación y el análisis de datos.
+            </p>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- CERTIFICADOS -->
+
+      <section class="seccion">
+
+        <h2 class="titulo-seccion">
+          Certificados
+        </h2>
+
+        <div class="certificados">
+
+          <div class="certificado">
+            <strong>
+              Microsoft Power BI Data Analyst
+            </strong>
+
+            Modelado, visualización y comunicación de datos.
+          </div>
+
+          <div class="certificado">
+            <strong>
+              Excel avanzado y Power Query
+            </strong>
+
+            Transformación y automatización de información.
+          </div>
+
+          <div class="certificado">
+            <strong>
+              Scrum Fundamentals
+            </strong>
+
+            Gestión ágil de proyectos y equipos.
+          </div>
+
+          <div class="certificado">
+            <strong>
+              ITIL 4 Foundation
+            </strong>
+
+            Gestión de servicios y mejora continua.
+          </div>
+
+          <div class="certificado">
+            <strong>
+              Lean Six Sigma Yellow Belt
+            </strong>
+
+            Optimización y control de procesos.
+          </div>
+
+          <div class="certificado">
+            <strong>
+              Customer Experience
+            </strong>
+
+            Servicio, negociación y relación con clientes.
+          </div>
+
+        </div>
+
+      </section>
+
+    </article>
+
+  </main>
+
+  <script>
+    function exportarPDF() {
+      var tituloOriginal = document.title;
+
+      document.title =
+        "Portafolio_Katherine_Araque_Gomez";
+
+      window.print();
+
+      window.setTimeout(function () {
+        document.title = tituloOriginal;
+      }, 1000);
+    }
+
+    function mostrarErrorFoto() {
+      var imagen =
+        document.getElementById("fotoProfesional");
+
+      var mensaje =
+        document.getElementById("mensajeErrorFoto");
+
+      if (imagen) {
+        imagen.style.display = "none";
+      }
+
+      if (mensaje) {
+        mensaje.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
